@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/*
+  NextPlay design system.
+
+  Dark by default, light on request. The identity is near-black ground, huge
+  uppercase display type, and a single vivid orange used as a highlighter —
+  numbers, category chips, verification, and the one primary action on screen.
+
+  Colour decisions live in one place: the token blocks below. Components read
+  semantic names (`bg-surface`, `text-muted`) and never a raw hex, so flipping
+  themes is a variable swap rather than a per-component conditional.
+*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+
+  --font-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  /* Motion: short ease-out transforms only. No parallax, glow, or float. */
+  --ease-out-quick: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Dark: the default ---------- */
+:root {
+  --background: #0a0a0b;
+  --surface: #131316;
+  --surface-2: #1a1a1e;
+  --foreground: #f4f4f5;
+  --muted: #8c8c93;
+  --border: #2a2a2f;
+  --accent: #ff4d15;
+  --accent-foreground: #ffffff;
+  --destructive: #f87171;
+  --success: #4ade80;
+  color-scheme: dark;
+}
+
+/* ---------- Light ---------- */
+:root[data-theme="light"] {
+  --background: #faf9f7;
+  --surface: #ffffff;
+  --surface-2: #f2f1ee;
+  --foreground: #0a0a0b;
+  --muted: #67676d;
+  --border: #e3e2dd;
+  --accent: #ff4d15;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --success: #15803d;
+  color-scheme: light;
+}
+
+/* Follow the system when the user has not chosen explicitly. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --background: #faf9f7;
+    --surface: #ffffff;
+    --surface-2: #f2f1ee;
+    --foreground: #0a0a0b;
+    --muted: #67676d;
+    --border: #e3e2dd;
+    --destructive: #dc2626;
+    --success: #15803d;
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  /* Display type is uppercase and tightly tracked — the loudest thing on any
+     screen is the name of what you are looking at. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  /* Colour transitions on the theme switch, but never on first paint. */
+  html.theme-ready body,
+  html.theme-ready .themed {
+    transition:
+      background-color 200ms var(--ease-out-quick),
+      border-color 200ms var(--ease-out-quick),
+      color 200ms var(--ease-out-quick);
+  }
+}
+
+/*
+  Theme-toggle icons swap in CSS rather than in React, so the control shows the
+  right glyph on first paint — including when the theme is inherited from the
+  system and no attribute has been set.
+*/
+.theme-icon-light {
+  display: none;
+}
+:root[data-theme="light"] .theme-icon-light {
+  display: block;
+}
+:root[data-theme="light"] .theme-icon-dark {
+  display: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-icon-light {
+    display: block;
+  }
+  :root:not([data-theme="dark"]) .theme-icon-dark {
+    display: none;
+  }
+}
+
+@utility display-hero {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  /* Display type renders user-supplied names. One without spaces would
+     otherwise set an intrinsic minimum wider than a phone and give the whole
+     page a horizontal scrollbar. `anywhere` rather than `break-word` because
+     only `anywhere` is honoured when that minimum is calculated. */
+  overflow-wrap: anywhere;
+}
+
+@utility section-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+@utility stat-figure {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+@utility label-caps {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+/* The orange index badge that numbers cards — 01, 02, 03. */
+@utility index-badge {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding-inline: 0.3rem;
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
