@@ -1,0 +1,31 @@
+# Replit configuration.
+#
+# Next dev binds to localhost by default, which Replit's proxy cannot reach —
+# hence the `-H 0.0.0.0` in the `dev:replit` script. Next picks up $PORT on its
+# own, so no port flag is needed.
+
+run = "npm install && npm run dev:replit"
+entrypoint = "app/page.tsx"
+modules = ["nodejs-20"]
+
+hidden = [".next", "node_modules", ".config"]
+
+[nix]
+channel = "stable-24_05"
+
+[env]
+NEXT_TELEMETRY_DISABLED = "1"
+
+# Replit serves the repl on 80; Next listens on 3000 unless $PORT says otherwise.
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+# "Deploy" builds and runs the production server rather than the dev server.
+[deployment]
+deploymentTarget = "autoscale"
+build = ["npm", "run", "build"]
+run = ["npm", "run", "start:replit"]
+
+[gitHubImport]
+requiredFiles = [".replit", "package.json"]

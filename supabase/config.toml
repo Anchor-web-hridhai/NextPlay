@@ -1,0 +1,10 @@
+# Supabase CLI project config.
+#
+# `supabase link --project-ref <ref>` writes this too, but having it committed
+# means `supabase db push` works straight after a clone.
+
+project_id = "tweoqgrwhvgujdfkunwm"
+
+[db]
+# Match the version your hosted project runs, or `db reset` will diverge from it.
+major_version = 15

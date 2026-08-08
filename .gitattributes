@@ -1,0 +1,20 @@
+# Normalise line endings.
+#
+# This project is edited on Windows and built on Netlify's Linux images. Without
+# this, every file committed from Windows carries CRLF, and the next person to
+# touch it on any other machine gets a diff on every line of files they did not
+# change. `text=auto` stores LF in the repository and checks out whatever the
+# local platform uses.
+* text=auto
+
+# Binary — never touch these.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.mp4 binary
+*.pdf binary
